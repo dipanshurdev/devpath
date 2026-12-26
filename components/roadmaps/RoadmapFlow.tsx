@@ -1,24 +1,27 @@
 "use client";
 
 import { useCallback, useMemo, useEffect } from "react";
-import ReactFlow, {
-  Node,
-  Edge,
+import {
+  ReactFlow,
+  type Node,
+  type Edge,
+  type NodeTypes,
+  type EdgeTypes,
   Background,
   useNodesState,
   useEdgesState,
   addEdge,
-  Connection,
+  type Connection,
   Controls,
   BackgroundVariant,
   Position,
-} from "reactflow";
-import "reactflow/dist/style.css";
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
 import CustomNode from "./CustomNode";
 import CustomEdge from "./CustomEdge";
 
-const nodeTypes = { roadmap: CustomNode };
-const edgeTypes = { custom: CustomEdge };
+const nodeTypes: NodeTypes = { roadmap: CustomNode as NodeTypes[string] };
+const edgeTypes: EdgeTypes = { custom: CustomEdge };
 
 const COL_WIDTH = 280;
 const ROW_HEIGHT = 180;
@@ -96,8 +99,8 @@ export default function RoadmapFlow({
     [nodes, completedNodeIds],
   );
 
-  const [flowNodes, setFlowNodes, onNodesChange] = useNodesState(initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+  const [flowNodes, setFlowNodes, onNodesChange] = useNodesState<Node>(initialNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(initialEdges);
 
   useEffect(() => {
     setFlowNodes(initialNodes);
@@ -136,7 +139,6 @@ export default function RoadmapFlow({
         nodesConnectable={false}
         nodesFocusable
         edgesFocusable={false}
-        draggable={true}
         className="roadmap-flow"
         defaultViewport={{ x: 0, y: 0, zoom: 0.85 }}
         proOptions={{ hideAttribution: true }}

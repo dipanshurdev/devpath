@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import ReactFlow, {
+import {
+  ReactFlow,
   type Node,
   type Edge,
+  type NodeTypes,
+  type Connection,
   addEdge,
   useNodesState,
   useEdgesState,
@@ -11,8 +14,8 @@ import ReactFlow, {
   Background,
   ConnectionMode,
   MarkerType,
-} from "reactflow";
-import "reactflow/dist/style.css";
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
 import { RoadmapNode } from "@/components/roadmap-node";
 import type { RoadmapData } from "@/lib/roadmap-data";
 import { ResourcePanel } from "@/components/resource-panel";
@@ -26,8 +29,8 @@ import {
   Clock,
 } from "lucide-react";
 
-const nodeTypes = {
-  roadmapNode: RoadmapNode,
+const nodeTypes: NodeTypes = {
+  roadmapNode: RoadmapNode as NodeTypes[string],
 };
 
 interface RoadmapViewerProps {
@@ -43,8 +46,8 @@ export function RoadmapViewer({
   onNodeSelect,
   selectedNodeId,
 }: RoadmapViewerProps) {
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -99,7 +102,7 @@ export function RoadmapViewer({
   ]);
 
   const onConnect = useCallback(
-    (params: any) => setEdges((eds) => addEdge(params, eds)),
+    (params: Connection) => setEdges((eds) => addEdge(params, eds)),
     [setEdges]
   );
 
@@ -126,7 +129,6 @@ export function RoadmapViewer({
           padding: 0.2,
           includeHiddenNodes: false,
         }}
-        draggable={true}
         className={`transition-opacity duration-1000 ${
           isLoaded ? "opacity-100" : "opacity-0"
         }`}

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +15,6 @@ interface LoginFormProps {
 }
 
 export default function LoginForm({ callbackUrl }: LoginFormProps) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -35,15 +33,15 @@ export default function LoginForm({ callbackUrl }: LoginFormProps) {
         email,
         password,
         redirect: false,
+        callbackUrl,
       });
 
-      if (result?.error) {
+      if (!result?.ok) {
         setError("Invalid email or password");
         toast.error("Invalid credentials 😮");
       } else {
         toast.success("Welcome back! 🥳🥂");
-        router.push(callbackUrl);
-        router.refresh();
+        window.location.assign(result.url ?? "/dashboard");
       }
     } catch (error) {
       setError("Something went wrong");
