@@ -26,6 +26,13 @@ export const metadata: Metadata = {
     description:
       "Expert-curated roadmaps, progress tracking, and personalized learning paths for developers.",
     type: "website",
+    siteName: "DevPath",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DevPath | Developer Roadmaps & Learning Paths",
+    description:
+      "Expert-curated roadmaps, progress tracking, and personalized learning paths for developers.",
   },
 };
 
