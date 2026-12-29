@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
   title: "DevPath | Developer Roadmaps & Learning Paths",
   description:
-    "DevPath is a SaaS platform that helps you master your tech career with expert-curated roadmaps, progress tracking, and personalized learning paths. Start free today.",
+    "Master your tech career with expert-curated developer roadmaps, progress tracking, and personalized learning paths. Start free today.",
   openGraph: {
     title: "DevPath | Developer Roadmaps & Learning Paths",
     description:
